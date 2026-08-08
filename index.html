@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【韓国旅行2026】家族旅行しおり</title>
+<style>
+  :root{
+    --bg:#faf7f2;
+    --card:#ffffff;
+    --ink:#2b2320;
+    --sub:#7a6f64;
+    --line:#ece4d8;
+    --accent:#d94f4f;
+    --accent2:#2a7f7f;
+    --gold:#c99a3d;
+    --day1:#e35b5b;
+    --day2:#e0a83c;
+    --day3:#3f9e6d;
+    --day4:#7a6bc7;
+    --shadow: 0 6px 18px rgba(60,45,25,0.08);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family: "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+    background:linear-gradient(180deg,#fff8ee 0%, var(--bg) 200px);
+    color:var(--ink);
+    line-height:1.7;
+    padding-bottom:60px;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px;}
+
+  /* HERO */
+  .hero{
+    background: radial-gradient(1200px 400px at 20% -10%, #ffe6c8 0%, transparent 60%),
+                linear-gradient(135deg,#2a3d5c 0%, #4a3a6b 55%, #7a3f5c 100%);
+    color:#fff;
+    padding:48px 24px 40px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 40px);
+  }
+  .hero-emoji{font-size:2.4rem; margin-bottom:6px;}
+  .hero h1{
+    font-size:1.9rem; margin:4px 0 8px; letter-spacing:0.02em; font-weight:800;
+    text-shadow:0 2px 10px rgba(0,0,0,0.25);
+  }
+  .hero .sub{font-size:1rem; opacity:0.92; margin-bottom:18px;}
+  .hero .pill{
+    display:inline-block; background:rgba(255,255,255,0.15);
+    border:1px solid rgba(255,255,255,0.35);
+    border-radius:999px; padding:6px 18px; font-size:0.85rem; margin:0 4px 6px;
+    backdrop-filter:blur(4px);
+  }
+
+  .info-card{
+    margin:-28px 16px 28px; position:relative; z-index:2;
+    background:var(--card); border-radius:18px; box-shadow:var(--shadow);
+    padding:22px 24px; border:1px solid var(--line);
+  }
+  .info-card .row{display:flex; gap:12px; padding:8px 0; border-bottom:1px dashed var(--line); align-items:flex-start;}
+  .info-card .row:last-child{border-bottom:none;}
+  .info-card .ico{font-size:1.3rem; flex:0 0 30px;}
+  .info-card .label{font-weight:700; color:var(--accent2); font-size:0.85rem; display:block;}
+  .info-card .val{font-size:0.95rem;}
+
+  section{margin:34px 0;}
+  .section-title{
+    display:flex; align-items:center; gap:10px;
+    font-size:1.25rem; font-weight:800; margin:0 16px 16px;
+    color:var(--ink);
+  }
+  .section-title .bar{width:6px; height:22px; background:linear-gradient(180deg,var(--accent),var(--gold)); border-radius:3px;}
+
+  /* LOUNGE CARD */
+  .lounge-card{
+    margin:0 16px; background:var(--card); border-radius:18px; box-shadow:var(--shadow);
+    border:1px solid var(--line); padding:20px 22px;
+  }
+  .lounge-card p.intro{color:var(--sub); font-size:0.9rem; margin-top:0;}
+  .lounge-step{
+    border-left:3px solid var(--gold); padding:10px 16px; margin:14px 0; background:#fffaf0; border-radius:0 10px 10px 0;
+  }
+  .lounge-step .time{font-weight:800; color:var(--gold); font-size:0.95rem;}
+  .lounge-step .desc{font-size:0.88rem; color:var(--sub); margin:4px 0;}
+  .lounge-step .pair{font-size:0.85rem; margin:2px 0; padding-left:6px;}
+
+  /* DAY CARDS */
+  .day-card{
+    margin:0 16px 22px; border-radius:18px; overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--line); background:var(--card);
+  }
+  .day-head{
+    padding:16px 20px; color:#fff; font-weight:800; font-size:1.05rem;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;
+  }
+  .day-head .tag{font-size:0.78rem; font-weight:600; background:rgba(255,255,255,0.25); padding:3px 10px; border-radius:999px;}
+  .day1 .day-head{background:linear-gradient(120deg,#e35b5b,#f08a5d);}
+  .day2 .day-head{background:linear-gradient(120deg,#e0a83c,#f0c96a);}
+  .day3 .day-head{background:linear-gradient(120deg,#3f9e6d,#7bc78e);}
+  .day4 .day-head{background:linear-gradient(120deg,#7a6bc7,#a293e0);}
+
+  .timeline{padding:18px 20px 20px; position:relative;}
+  .tl-item{
+    display:flex; gap:14px; padding:10px 0; position:relative;
+  }
+  .tl-item:not(:last-child)::before{
+    content:""; position:absolute; left:37px; top:34px; bottom:-6px; width:2px; background:var(--line);
+  }
+  .tl-time{
+    flex:0 0 66px; font-weight:800; font-size:0.82rem; color:var(--sub); text-align:right; padding-top:2px;
+  }
+  .tl-dot{
+    flex:0 0 16px; height:16px; border-radius:50%; margin-top:2px;
+    background:#fff; border:3px solid var(--accent2); z-index:1;
+  }
+  .day1 .tl-dot{border-color:#e35b5b;}
+  .day2 .tl-dot{border-color:#e0a83c;}
+  .day3 .tl-dot{border-color:#3f9e6d;}
+  .day4 .tl-dot{border-color:#7a6bc7;}
+  .tl-content{flex:1; padding-bottom:2px;}
+  .tl-content .title{font-weight:700; font-size:0.98rem;}
+  .tl-content .note{font-size:0.85rem; color:var(--sub); margin-top:2px;}
+  .split-box{
+    margin:10px 0 4px 0; background:#f7f3ea; border-radius:12px; padding:10px 14px;
+  }
+  .split-box .split-title{font-weight:700; font-size:0.88rem; margin-bottom:6px; color:var(--accent);}
+  .split-box ul{margin:4px 0 0; padding-left:18px; font-size:0.85rem; color:var(--sub);}
+  .split-box .team{margin:6px 0 2px; font-weight:700; font-size:0.88rem;}
+  .mission{
+    margin-top:8px; display:inline-block; background:#fff1e6; color:#b5622a; font-weight:700;
+    padding:6px 14px; border-radius:999px; font-size:0.82rem; border:1px dashed #e2a06a;
+  }
+
+  /* CHECKLIST TABLE */
+  .table-wrap{margin:0 16px; background:var(--card); border-radius:18px; box-shadow:var(--shadow); border:1px solid var(--line); overflow:hidden;}
+  table{width:100%; border-collapse:collapse; font-size:0.88rem;}
+  thead th{
+    background:linear-gradient(120deg,#2a3d5c,#4a3a6b); color:#fff; text-align:left; padding:12px 14px; font-weight:700;
+  }
+  tbody td{padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#faf7f2;}
+  .genre-tag{
+    display:inline-block; font-size:0.75rem; font-weight:700; color:#fff; padding:2px 10px; border-radius:999px;
+  }
+  .g1{background:#e35b5b;} .g2{background:#c65a2c;} .g3{background:#3f9e6d;} .g4{background:#c99a3d;} .g5{background:#2a7f7f;}
+
+  /* MISSION CHECKLIST */
+  .mission-list{margin:0 16px; background:#fff9ef; border:1px solid #f0dfb8; border-radius:18px; padding:20px 22px;}
+  .mission-list .m-item{display:flex; gap:12px; padding:10px 0; border-bottom:1px dashed #e9d9ab;}
+  .mission-list .m-item:last-child{border-bottom:none;}
+  .mission-list .check{
+    flex:0 0 26px; height:26px; border:2px solid var(--gold); border-radius:6px; margin-top:2px;
+  }
+  .mission-list .m-text b{color:#a5751f;}
+  .mission-list .m-note{font-size:0.82rem; color:var(--sub); margin-top:3px;}
+
+  footer{text-align:center; color:var(--sub); font-size:0.8rem; margin-top:40px;}
+
+  @media (max-width:520px){
+    .hero h1{font-size:1.45rem;}
+    .tl-time{flex-basis:52px; font-size:0.75rem;}
+    table{font-size:0.8rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-emoji">🗺️✈️🇰🇷</div>
+  <h1>【韓国旅行2026】しおり</h1>
+  <div class="sub">2026.08.23（日）〜08.26（水）｜3泊4日 家族旅行</div>
+  <span class="pill">👨‍👩‍👧‍👧 家族旅行</span>
+  <span class="pill">🏙️ ソウル</span>
+  <span class="pill">🍽️ 食い倒れ</span>
+</div>
+
+<div class="wrap">
+  <div class="info-card">
+    <div class="row">
+      <div class="ico">🏨</div>
+      <div><span class="label">宿泊拠点</span><span class="val">ホテルPJ 明洞（Hotel PJ Myeongdong）</span></div>
+    </div>
+    <div class="row">
+      <div class="ico">🚌</div>
+      <div><span class="label">空港アクセス</span><span class="val">高級リムジンバス【6015番】➔ 忠武路駅下車</span></div>
+    </div>
+    <div class="row">
+      <div class="ico">💡</div>
+      <div><span class="label">朝のアドバイス</span><span class="val">早朝到着後、即フロントで荷物無料預け！</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-title"><span class="bar"></span>✈️ 出発前の序章：羽田空港第3ターミナル ラウンジ戦略</div>
+    <div class="lounge-card">
+      <p class="intro">出発前夜の深夜、JCBザ・クラスとプライオリティ・パスを駆使したスマートなラウンジハシゴで快適なスタートを切ります。</p>
+      <div class="lounge-step">
+        <div class="time">23:00〜　SKY LOUNGE（4階中央・右側） ➔ 全員完全無料</div>
+        <div class="desc">TIATが解禁される1:00までのベース基地。2組のペアに分かれてJCBカード本体を提示します。</div>
+        <div class="pair">ペア①：あなた ＋ 同伴家族A（ザ・クラス特典で2名無料）</div>
+        <div class="pair">ペア②：娘さん ＋ 同伴家族B（家族カード特典で2名無料）</div>
+      </div>
+      <div class="lounge-step">
+        <div class="time">01:00〜　TIAT LOUNGE（4階中央・左側） ➔ 4名合計4,400円</div>
+        <div class="desc">深夜1:00にPP制限解除後、通路向かいのTIATへ移動。あなたの「プライオリティ・パス」1枚を提示し家族3人を同伴手続き（本人無料）。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title"><span class="bar"></span>🧭 VISUAL TIMELINE（3泊4日の動線一覧）</div>
+
+    <!-- DAY 1 -->
+    <div class="day-card day1">
+      <div class="day-head">
+        <span>🟥 DAY 1｜8/23（日）明洞＆東大門ロケットスタート</span>
+        <span class="tag">★午後から二手に分かれて行動</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">早朝</div><div class="tl-dot"></div><div class="tl-content"><div class="title">🛬 仁川空港着 ➔ 【💳 WOWPASS】を発行！</div></div></div>
+        <div class="tl-item"><div class="tl-time">午前</div><div class="tl-dot"></div><div class="tl-content"><div class="title">🏨 ホテルPJに荷物を預けて身軽に</div></div></div>
+        <div class="tl-item"><div class="tl-time">11:00</div><div class="tl-dot"></div><div class="tl-content"><div class="title">🍜【カルグクス】明洞餃子</div><div class="note">大混雑前に滑り込み</div></div></div>
+        <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="title">🔀 別動隊スタート！</div>
+            <div class="split-box">
+              <div class="split-title">💆‍♀️ ママ＆長女</div>
+              <div class="team">予約済みの美容クリニックへ移動</div>
+              <div class="split-title" style="margin-top:10px;">🛍️ パパ＆次女</div>
+              <div class="team">明洞でK-POP＆トレンドショッピング</div>
+              <ul>
+                <li>💿 Music Korea / WITHMUU：公式CD・ペンライト・アパレル</li>
+                <li>🎴 明洞駅地下街 / POCA Spot：トレカ・レアグッズ・雑貨</li>
+                <li>👗 ALAND / オリーブヤング：韓国服・最新コスメ</li>
+                <li>🧸 LINE FRIENDS SQUARE：BT21やNewJeansなどのポップアップ</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="tl-item"><div class="tl-time">15:30</div><div class="tl-dot"></div><div class="tl-content"><div class="title">🏨 ホテルチェックイン</div><div class="note">全員合流・夜食用に冷蔵庫を確保</div></div></div>
+        <div class="tl-item"><div class="tl-time">18:00</div><div class="tl-dot"></div><div class="tl-content"><div class="title">🦀 夕食：カンジャンケジャン｜スラケジャン 明洞店</div><div class="note">食べやすいむき身ビビンバ＆豪華セット！</div></div></div>
+        <div class="tl-item"><div class="tl-time">21:00</div><div class="tl-dot"></div><div class="tl-content"><div class="title">🍗 夜食：ヤンニョムチキン＆トッポッキ｜BHCチキン</div><div class="note">ホテルへテイクアウト</div>
+          <div class="mission">🎯 ミッション：コンビニで【🍫ドバイチョコ】をハントせよ！</div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day-card day2">
+      <div class="day-head"><span>🟨 DAY 2｜8/24（月）伝統美 ➔ 最先端トレンド「聖水」</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">09:30</div><div class="tl-dot"></div><div class="tl-content"><div class="title">📸 景福宮＆北村韓屋村</div><div class="note">伝統的な街並みで撮影</div></div></div>
+        <div class="tl-item"><div class="tl-time">11:30</div><div class="tl-dot"></div><div class="tl-content"><div class="title">🍲【参鶏湯】土俗村</div><div class="note">トロトロ極上スープ</div></div></div>
+        <div class="tl-item"><div class="tl-time">14:00</div><div class="tl-dot"></div><div class="tl-content"><div class="title">🛍️ 聖水洞散策</div><div class="note">アモーレ聖水、TAMBURINS</div></div></div>
+        <div class="tl-item"><div class="tl-time">16:00</div><div class="tl-dot"></div><div class="tl-content"><div class="title">🍩【ドーナツ】Cafe Knotted 聖水店</div><div class="note">極上ミルククリーム</div></div></div>
+        <div class="tl-item"><div class="tl-time">17:30</div><div class="tl-dot"></div><div class="tl-content"><div class="title">🌿【セリビビンバ】陵洞ミナリ 聖水店</div><div class="note">大バズり中の韓牛ユッケ</div></div></div>
+      </div>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="day-card day3">
+      <div class="day-head"><span>🟩 DAY 3｜8/25（火）市場ローカル＆ごま油調達 ➔ ガッツリ王道焼肉</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-dot"></div><div class="tl-content"><div class="title">🍙 朝食：キンパ＆トッポッキ｜広蔵市場・モニョキンパ</div><div class="note">ホテルから徒歩10分！</div></div></div>
+        <div class="tl-item"><div class="tl-time">10:00</div><div class="tl-dot"></div><div class="tl-content"><div class="title">🛒 ごま油調達｜中部市場（中部干物市場）へ徒歩で移動！</div><div class="note">広蔵市場から歩いてすぐの乾物・特産品の問屋街。名物の「搾りたて濃厚ごま油（チャムギルム）」やエゴマ油をゲットして、最終日の荷物にするためホテルへ一度戻るかキャリーに収納！</div></div></div>
+        <div class="tl-item"><div class="tl-time">11:30</div><div class="tl-dot"></div><div class="tl-content"><div class="title">💄 パーソナルカラー診断＆韓国ヘアメイク</div></div></div>
+        <div class="tl-item"><div class="tl-time">14:30</div><div class="tl-dot"></div><div class="tl-content"><div class="title">❄️【冷麺】五壮洞 興南家</div><div class="note">ホテルPJ真裏の聖地でビビン冷麺</div></div></div>
+        <div class="tl-item"><div class="tl-time">16:00</div><div class="tl-dot"></div><div class="tl-content"><div class="title">🥯【ベーグル】ロンドンベーグルミュージアム安国＆益善洞</div></div></div>
+        <div class="tl-item"><div class="tl-time">18:30</div><div class="tl-dot"></div><div class="tl-content"><div class="title">🥩【焼肉＆冷麺】熟成到 乙支路店</div><div class="note">極厚肉を水冷麺に巻いて！</div></div></div>
+      </div>
+    </div>
+
+    <!-- DAY 4 -->
+    <div class="day-card day4">
+      <div class="day-head"><span>🟪 DAY 4｜8/26（水）マート爆買い ➔ 快適に帰国</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">09:30</div><div class="tl-dot"></div><div class="tl-content"><div class="title">🛒 ロッテマートソウル駅店</div><div class="note">お菓子・ラーメンを最終爆買い</div></div></div>
+        <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-dot"></div><div class="tl-content"><div class="title">🏨 ホテルチェックアウト ➔ 仁川空港T2へ移動</div></div></div>
+        <div class="tl-item"><div class="tl-time">14:00</div><div class="tl-dot"></div><div class="tl-content"><div class="title">✈️ 空港到着、免税手続き＆最後のショップ巡り</div></div></div>
+        <div class="tl-item"><div class="tl-time">16:20</div><div class="tl-dot"></div><div class="tl-content"><div class="title">🛫 大韓航空 KE751便で羽田へ帰国！</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title"><span class="bar"></span>🍽️ GOURMET & SHOPPING CHECKLIST（完全版）</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ジャンル</th><th>メニュー・アイテム</th><th>訪問店舗・タイミング</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="genre-tag g1">王道ソウル飯</span></td><td>🌿 セリのビビンバ</td><td>2日目夕食：陵洞ミナリ 聖水店</td></tr>
+          <tr><td><span class="genre-tag g1">王道ソウル飯</span></td><td>🍜 カルグクス</td><td>1日目昼食：明洞餃子</td></tr>
+          <tr><td><span class="genre-tag g1">王道ソウル飯</span></td><td>🍲 参鶏湯</td><td>2日目昼食：土俗村</td></tr>
+          <tr><td><span class="genre-tag g1">王道ソウル飯</span></td><td>🦀 カンジャンケジャン</td><td>1日目夕食：スラケジャン 明洞店</td></tr>
+          <tr><td><span class="genre-tag g2">ガッツリお肉</span></td><td>🥩 熟成焼肉</td><td>3日目夕食：熟成到 乙支路店</td></tr>
+          <tr><td><span class="genre-tag g2">ガッツリお肉</span></td><td>🍗 ヤンニョムチキン</td><td>1日目夜食：BHCチキン 明洞本店</td></tr>
+          <tr><td><span class="genre-tag g3">麺＆市場グルメ</span></td><td>❄️ 冷麺（2回チャンス）</td><td>3日目昼：興南家＆3日目夜：焼肉のシメ</td></tr>
+          <tr><td><span class="genre-tag g3">麺＆市場グルメ</span></td><td>🍙 キンパ（麻薬キンパ）</td><td>3日目朝食：広蔵市場</td></tr>
+          <tr><td><span class="genre-tag g3">麺＆市場グルメ</span></td><td>🥣 トッポッキ（2スタイル）</td><td>1日目夜食（ロゼ風）＆3日目市場（王道）</td></tr>
+          <tr><td><span class="genre-tag g4">お土産・特産品</span></td><td>🧴 搾りたてごま油・エゴマ油</td><td>3日目午前：中部市場（広蔵市場のすぐ隣）</td></tr>
+          <tr><td><span class="genre-tag g5">SNSバズ</span></td><td>🍩 韓国風ドーナツ</td><td>2日目カフェ：Cafe Knotted 聖水店</td></tr>
+          <tr><td><span class="genre-tag g5">SNSバズ</span></td><td>🥯 もちもちベーグル</td><td>3日目カフェ：ロンドンベーグルミュージアム</td></tr>
+          <tr><td><span class="genre-tag g5">SNSバズ</span></td><td>🍫 ドバイチョコ</td><td>毎晩のコンビニハント＆聖水洞カフェ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title"><span class="bar"></span>📱 最終スマホ設定ミッション（出発前に要確認！）</div>
+    <div class="mission-list">
+      <div class="m-item">
+        <div class="check"></div>
+        <div class="m-text">
+          <div><b>『NAVERマップ』</b>をDL ➔ 言語を「日本語」にする</div>
+          <div class="m-note">※韓国国内ではGoogleマップのナビが正確に機能しないため、必ずNAVERマップをご準備ください</div>
+        </div>
+      </div>
+      <div class="m-item">
+        <div class="check"></div>
+        <div class="m-text">
+          <div><b>『Catch Table（キャッチテーブル）国際版』</b>をDL</div>
+          <div class="m-note">※ロンドンベーグルミュージアムや陵洞ミナリなどの人気店の順番待ち・ウェルカム予約に必須です</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>🗺️ 【韓国旅行2026】家族旅行しおり ｜ 2026.08.23〜08.26 ｜ Have a wonderful trip! 🇰🇷</footer>
+</div>
+
+</body>
+</html>
